@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 Things B2B Clients Want in Dashboards — ProScore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --proscore-primary: #008076;
+    --proscore-accent: #0dbfb5;
+    --proscore-deep: #003d38;
+    --foundation: #1f5fdb;
+    --foundation-soft: #eef3fc;
+    --edge: #008076;
+    --edge-soft: #e6f2f1;
+    --ryan: #b45309;
+    --ryan-soft: #fdf2e3;
+    --carla: #6d28d9;
+    --carla-soft: #f3edff;
+    --ink: #0f1419;
+    --ink-soft: #3a4750;
+    --ink-mute: #6b7a85;
+    --ink-faint: #98a1aa;
+    --line: #e5e7eb;
+    --line-soft: #f0f2f4;
+    --paper: #fafaf7;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(0,0,0,0.025) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .page {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 64px 56px 96px;
+  }
+
+  /* ============ HEADER ============ */
+  .header {
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: end;
+  }
+
+  .header-left .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--proscore-primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--proscore-primary);
+  }
+
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: 44px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    font-variation-settings: 'opsz' 144;
+    margin-bottom: 14px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--proscore-primary);
+    font-weight: 400;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--ink-soft);
+    max-width: 580px;
+  }
+
+  .header-meta {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.05em;
+    line-height: 1.8;
+  }
+
+  .header-meta strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ============ BLUF ============ */
+  .bluf {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--proscore-primary);
+    padding: 28px 32px;
+    margin-bottom: 56px;
+  }
+
+  .bluf-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--proscore-primary);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .bluf-body {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--ink);
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+
+  /* ============ FRAMING BAND ============ */
+  .framing {
+    margin-bottom: 64px;
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    gap: 0;
+    border: 1px solid var(--line);
+    background: var(--white);
+    align-items: stretch;
+  }
+
+  .framing-col {
+    padding: 24px 28px;
+  }
+
+  .framing-col.foundation {
+    background: var(--foundation-soft);
+  }
+
+  .framing-col.edge {
+    background: var(--edge-soft);
+  }
+
+  .framing-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--white);
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 24px;
+    font-style: italic;
+    color: var(--ink-mute);
+    font-weight: 400;
+  }
+
+  .framing-col .frame-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .framing-col.foundation .frame-label { color: var(--foundation); }
+  .framing-col.edge .frame-label { color: var(--edge); }
+
+  .frame-headline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+
+  .frame-body {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* ============ PERSONAS ============ */
+  .personas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 64px;
+  }
+
+  .persona-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 22px 26px;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .persona-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: white;
+    letter-spacing: -0.02em;
+  }
+
+  .persona-card.ryan .persona-avatar { background: var(--ryan); }
+  .persona-card.carla .persona-avatar { background: var(--carla); }
+
+  .persona-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .persona-card.ryan .persona-tag { color: var(--ryan); }
+  .persona-card.carla .persona-tag { color: var(--carla); }
+
+  .persona-name {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+
+  .persona-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .persona-portal {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-mute);
+    letter-spacing: 0.05em;
+    padding-top: 8px;
+    border-top: 1px solid var(--line-soft);
+  }
+
+  /* ============ SECTION ============ */
+  .section-head {
+    margin-bottom: 32px;
+    border-top: 1px solid var(--ink);
+    padding-top: 24px;
+  }
+
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: 32px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin-bottom: 8px;
+  }
+
+  .section-lede {
+    font-size: 14px;
+    color: var(--ink-soft);
+    max-width: 640px;
+  }
+
+  /* ============ NEED CARDS ============ */
+  .needs {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .need {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 24px 28px;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .need:hover {
+    border-color: var(--ink-mute);
+  }
+
+  .need-head {
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: 20px;
+    align-items: baseline;
+    margin-bottom: 18px;
+  }
+
+  .need-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.08em;
+    padding-top: 6px;
+  }
+
+  .need-statement {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .need-statement em {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-weight: 400;
+  }
+
+  .need-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .need-tag.foundation { background: var(--foundation-soft); color: var(--foundation); }
+  .need-tag.intelligence { background: var(--edge-soft); color: var(--edge); }
+  .need-tag.both { background: linear-gradient(90deg, var(--foundation-soft) 50%, var(--edge-soft) 50%); color: var(--ink); }
+
+  .need-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-left: 68px;
+    border: 1px solid var(--line-soft);
+  }
+
+  .need-cell {
+    padding: 16px 20px;
+  }
+
+  .need-cell.foundation {
+    background: var(--foundation-soft);
+    border-right: 1px solid var(--line);
+  }
+
+  .need-cell.edge {
+    background: var(--edge-soft);
+  }
+
+  .cell-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .need-cell.foundation .cell-label { color: var(--foundation); }
+  .need-cell.edge .cell-label { color: var(--edge); }
+
+  .cell-body {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .cell-body strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .need-personas {
+    margin-left: 68px;
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .need-persona {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 10px;
+    align-items: start;
+    padding: 8px 12px;
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+  }
+
+  .need-persona-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+  }
+
+  .need-persona.ryan .need-persona-avatar { background: var(--ryan); }
+  .need-persona.carla .need-persona-avatar { background: var(--carla); }
+
+  .need-persona-text {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    padding-top: 3px;
+  }
+
+  .need-persona-text em {
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  /* ============ CLOSING ============ */
+  .closing {
+    margin-top: 64px;
+    padding: 36px 40px;
+    background: var(--ink);
+    color: white;
+    margin-left: -56px;
+    margin-right: -56px;
+  }
+
+  .closing-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--proscore-accent);
+    margin-bottom: 14px;
+  }
+
+  .closing-headline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 26px;
+    line-height: 1.25;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    max-width: 760px;
+    margin-bottom: 20px;
+  }
+
+  .closing-headline strong {
+    color: var(--proscore-accent);
+    font-weight: 500;
+  }
+
+  .closing-body {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    max-width: 720px;
+    line-height: 1.6;
+  }
+
+  /* ============ FOOTER ============ */
+  .footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-mute);
+    letter-spacing: 0.03em;
+  }
+
+  .footer-right { text-align: right; }
+  .footer strong { color: var(--ink); font-weight: 500; }
+
+  @media (max-width: 760px) {
+    .page { padding: 32px 24px; }
+    .header { grid-template-columns: 1fr; }
+    .header-meta { text-align: left; }
+    h1 { font-size: 32px; }
+    .framing { grid-template-columns: 1fr; }
+    .framing-divider { padding: 12px; border: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .personas { grid-template-columns: 1fr; }
+    .need-head { grid-template-columns: 1fr; gap: 8px; }
+    .need-body { grid-template-columns: 1fr; margin-left: 0; }
+    .need-cell.foundation { border-right: none; border-bottom: 1px solid var(--line); }
+    .need-personas { grid-template-columns: 1fr; margin-left: 0; }
+    .closing { margin-left: -24px; margin-right: -24px; padding: 28px 24px; }
+    .footer { grid-template-columns: 1fr; }
+    .footer-right { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="eyebrow">Discussion Doc · For meeting with Ron</div>
+      <h1>Ten things B2B clients actually <em>want</em> in a dashboard.</h1>
+      <p class="subtitle">Each need is universal. Familiar enterprise dashboards already address every one of them. ProScore's edge is doing each better through the intelligence layer.</p>
+    </div>
+    <div class="header-meta">
+      <div><strong>Prepared by</strong> Jac Martin</div>
+      <div><strong>For</strong> Ron Nickelson, Marty Smith</div>
+      <div><strong>Reference</strong> User Research v1</div>
+      <div><strong>Status</strong> Discussion draft</div>
+    </div>
+  </header>
+
+  <!-- BLUF -->
+  <div class="bluf">
+    <div class="bluf-label">Bottom Line Up Front</div>
+    <p class="bluf-body">Salesforce, Oracle, SAP, and Procore work because they answer the same ten user needs in roughly the same way. That is not a weakness. It is the proof that these needs are real. Where we win is not by reinventing the answers, but by answering each one with sharper intelligence underneath. The interface stays familiar. The thinking gets smarter.</p>
+  </div>
+
+  <!-- FRAMING BAND -->
+  <div class="framing">
+    <div class="framing-col foundation">
+      <div class="frame-label">Foundation · the 80%</div>
+      <div class="frame-headline">What every enterprise dashboard already does.</div>
+      <div class="frame-body">KPI cards, drill-downs, exports, alerts, role-based views. The visual and structural conventions Ron's reference platforms have spent a decade refining.</div>
+    </div>
+    <div class="framing-divider">+</div>
+    <div class="framing-col edge">
+      <div class="frame-label">Our edge · the 20%</div>
+      <div class="frame-headline">What makes the same dashboard smarter than the rest.</div>
+      <div class="frame-body">AI summaries, predictive risk, rule-aware guidance, audit-ready packaging, evidence trails. The intelligence layer Marty has been pushing for.</div>
+    </div>
+  </div>
+
+  <!-- PERSONAS -->
+  <div class="personas">
+    <div class="persona-card ryan">
+      <div class="persona-avatar">R</div>
+      <div>
+        <div class="persona-tag">Persona · Subcontractor Portal</div>
+        <div class="persona-name">Reluctant Ryan</div>
+        <div class="persona-desc">48, subcontractor with 20+ years on the tools. Just started his first IRA project. Knows construction. Not tech-savvy. Stubborn. Doesn't know what CPRs, prevailing wage, or apprentice ratios actually mean.</div>
+        <div class="persona-portal">Needs: clarity, guidance, simplicity</div>
+      </div>
+    </div>
+    <div class="persona-card carla">
+      <div class="persona-avatar">C</div>
+      <div>
+        <div class="persona-tag">Persona · Client Portal</div>
+        <div class="persona-name">Careful Carla</div>
+        <div class="persona-desc">29, compliance exec at a large EPC. Power user of LCP Tracker. Owns the audit prep for multiple projects. Reports to the C-suite. Lives at her desk in front of dual monitors.</div>
+        <div class="persona-portal">Needs: density, control, accuracy, speed</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- THE 10 NEEDS -->
+  <div class="section-head">
+    <div class="section-eyebrow">The ten needs</div>
+    <h2>What clients want, what we already do, where we can lead.</h2>
+    <p class="section-lede">Each need below maps to a familiar dashboard pattern and to a specific place where ProScore's intelligence layer outperforms.</p>
+  </div>
+
+  <div class="needs">
+
+    <!-- 01 -->
+    <div class="need">
+      <div class="need-head">
+        <div class="need-num">01</div>
+        <div class="need-statement">"Show me where I stand <em>right now.</em>"</div>
+        <div class="need-tag both">Both layers</div>
+      </div>
+      <div class="need-body">
+        <div class="need-cell foundation">
+          <div class="cell-label">Foundation</div>
+          <div class="cell-body"><strong>KPI cards above the fold.</strong> Compliance %, exceptions, exposure, ratio status. Every enterprise dashboard since 2015.</div>
+        </div>
+        <div class="need-cell edge">
+          <div class="cell-label">Our edge</div>
+          <div class="cell-body"><strong>One-sentence AI summary at the top.</strong> "This week: 3 things need your attention. Carpentry ratio breached on Site 14. Two CPRs pending review. Burns SMR credit exposure rising."</div>
+        </div>
+      </div>
+      <div class="need-personas">
+        <div class="need-persona ryan">
+          <div class="need-persona-avatar">R</div>
+          <div class="need-persona-text">Ryan reads the <em>sentence.</em> Then asks the dashboard what to do next.</div>
+        </div>
+        <div class="need-persona carla">
+          <div class="need-persona-avatar">C</div>
+          <div class="need-persona-text">Carla skips the sentence and scans the <em>numbers.</em> She wants precision.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 -->
+    <div class="need">
+      <div class="need-head">
+        <div class="need-num">02</div>
+        <div class="need-statement">"Tell me what needs my attention <em>today.</em>"</div>
+        <div class="need-tag intelligence">Intelligence-led</div>
+      </div>
+      <div class="need-body">
+        <div class="need-cell foundation">
+          <div class="cell-label">Foundation</div>
+          <div class="cell-body"><strong>Alerts and notifications panel.</strong> Usually sorted chronologically. New on top, old below.</div>
+        </div>
+        <div class="need-cell edge">
+          <div class="cell-label">Our edge</div>
+          <div class="cell-body"><strong>Prioritized by compliance impact and credit dollars at risk</strong>, not by recency. A $340K credit exposure outranks a stale notification, even if the notification is newer.</div>
+        </div>
+      </div>
+      <div class="need-personas">
+        <div class="need-persona ryan">
+          <div class="need-persona-avatar">R</div>
+          <div class="need-persona-text">Ryan needs to know <em>what to fix first.</em> The list does the thinking for him.</div>
+        </div>
+        <div class="need-persona carla">
+          <div class="need-persona-avatar">C</div>
+          <div class="need-persona-text">Carla uses this to triage her morning across <em>twelve projects.</em></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 -->
+    <div class="need">
+      <div class="need-head">
+        <div class="need-num">03</div>
+        <div class="need-statement">"Let me drill from any number back to the <em>source data.</em>"</div>
+        <div class="need-tag both">Both layers</div>
+      </div>
+      <div class="need-body">
+        <div class="need-cell foundation">
+          <div class="cell-label">Foundation</div>
+          <div class="cell-body"><strong>Click-through navigation.</strong> Tap a chart, get a detail view. Standard since Workday and Power BI.</div>
+        </div>
+        <div class="need-cell edge">
+          <div class="cell-label">Our edge</div>
+          <div class="cell-body"><strong>Drill all the way to the line item.</strong> KPI → project → CPR submission → apprentice record → wage determination. No hand-off between tools.</div>
+        </div>
+      </div>
+      <div class="need-personas">
+        <div class="need-persona ryan">
+          <div class="need-persona-avatar">R</div>
+          <div class="need-persona-text">Ryan rarely drills. When he does, he wants the explanation, not the raw data.</div>
+        </div>
+        <div class="need-persona carla">
+          <div class="need-persona-avatar">C</div>
+          <div class="need-persona-text">Carla drills constantly. This is the feature that <em>wins her demo.</em></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 -->
+    <div class="need">
+      <div class="need-head">
+        <div class="need-num">04</div>
+        <div class="need-statement">"Show me trends, not just <em>today's number.</em>"</div>
+        <div class="need-tag both">Both layers</div>
+      </div>
+      <div class="need-body">
+        <div class="need-cell foundation">
+          <div class="cell-label">Foundation</div>
+          <div class="cell-body"><strong>Time-series charts with period selectors.</strong> 4, 8, 12 weeks. Quarter-over-quarter. The universal pattern.</div>
+        </div>
+        <div class="need-cell edge">
+          <div class="cell-label">Our edge</div>
+          <div class="cell-body"><strong>Predictive overlay.</strong> "At current trajectory, you breach the JtoA ratio in 4 weeks." The trend is a forecast, not a history report.</div>
+        </div>
+      </div>
+      <div class="need-personas">
+        <div class="need-persona ryan">
+          <div class="need-persona-avatar">R</div>
+          <div class="need-persona-text">Ryan looks at the <em>forecast line.</em> "When does this become a problem?"</div>
+        </div>
+        <div class="need-persona carla">
+          <div class="need-persona-avatar">C</div>
+          <div class="need-persona-text">Carla looks at the <em>history.</em> "Have we hit this target the last three quarters?"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 -->
+    <div class="need">
+      <div class="need-head">
+        <div class="need-num">05</div>
+        <div class="need-statement">"Warn me <em>before</em> things go wrong."</div>
+        <div class="need-tag intelligence">Intelligence-led</div>
+      </div>
+      <div class="need-body">
+        <div class="need-cell foundation">
+          <div class="cell-label">Foundation</div>
+          <div class="cell-body"><strong>Threshold alerts.</strong> A number turns red when it crosses a line. Reactive, not preventive.</div>
+        </div>
+        <div class="need-cell edge">
+          <div class="cell-label">Our edge</div>
+          <div class="cell-body"><strong>Pattern detection across projects.</strong> Flag risk before any single metric breaches. "Three projects show the same hiring pattern that breached on Site 9 last quarter."</div>
+        </div>
+      </div>
+      <div class="need-personas">
+        <div class="need-persona ryan">
+          <div class="need-persona-avatar">R</div>
+          <div class="need-persona-text">Ryan: "What do I need to know <em>this week</em> so I don't get fined?"</div>
+        </div>
+        <div class="need-persona carla">
+          <div class="need-persona-avatar">C</div>
+          <div class="need-persona-text">Carla: "Which of my projects are <em>quietly drifting</em> toward a breach?"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 -->
+    <div class="need">
+      <div class="need-head">
+        <div class="need-num">06</div>
+        <div class="need-statement">"Make audit prep <em>one click.</em>"</div>
+        <div class="need-tag both">Both layers</div>
+      </div>
+      <div class="need-body">
+        <div class="need-cell foundation">
+          <div class="cell-label">Foundation</div>
+          <div class="cell-body"><strong>Export to PDF or Excel.</strong> Every dashboard does this. Most produce raw data, not a packet.</div>
+        </div>
+        <div class="need-cell edge">
+          <div class="cell-label">Our edge</div>
+          <div class="cell-body"><strong>One-click audit packet with evidence trail.</strong> Formatted to DOL or IRA expectations, signed timestamps, source documents bundled. The packet an auditor actually accepts.</div>
+        </div>
+      </div>
+      <div class="need-personas">
+        <div class="need-persona ryan">
+          <div class="need-persona-avatar">R</div>
+          <div class="need-persona-text">Ryan: "When the auditor calls, I push a button."</div>
+        </div>
+        <div class="need-persona carla">
+          <div class="need-persona-avatar">C</div>
+          <div class="need-persona-text">Carla: "This is what I currently spend <em>three weeks</em> assembling by hand."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 07 -->
+    <div class="need">
+      <div class="need-head">
+        <div class="need-num">07</div>
+        <div class="need-statement">"Show me the view that <em>matches my job.</em>"</div>
+        <div class="need-tag both">Both layers</div>
+      </div>
+      <div class="need-body">
+        <div class="need-cell foundation">
+          <div class="cell-label">Foundation</div>
+          <div class="cell-body"><strong>Role-based access control.</strong> Permissions define what you see. Standard since the early days of enterprise SaaS.</div>
+        </div>
+        <div class="need-cell edge">
+          <div class="cell-label">Our edge</div>
+          <div class="cell-body"><strong>Different default dashboards by role.</strong> Payroll managers, project managers, apprentice managers, executives. Same data, different lens. No configuration required.</div>
+        </div>
+      </div>
+      <div class="need-personas">
+        <div class="need-persona ryan">
+          <div class="need-persona-avatar">R</div>
+          <div class="need-persona-text">Ryan logs in and sees <em>what he needs to do this week.</em> Nothing else.</div>
+        </div>
+        <div class="need-persona carla">
+          <div class="need-persona-avatar">C</div>
+          <div class="need-persona-text">Carla logs in and sees a <em>portfolio view</em> across all twelve projects.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 08 -->
+    <div class="need">
+      <div class="need-head">
+        <div class="need-num">08</div>
+        <div class="need-statement">"Help me <em>act</em> on what I see."</div>
+        <div class="need-tag intelligence">Intelligence-led</div>
+      </div>
+      <div class="need-body">
+        <div class="need-cell foundation">
+          <div class="cell-label">Foundation</div>
+          <div class="cell-body"><strong>Email and link sharing.</strong> Send the dashboard. Send the export. Hope someone reads it.</div>
+        </div>
+        <div class="need-cell edge">
+          <div class="cell-label">Our edge</div>
+          <div class="cell-body"><strong>Assign exceptions to teammates with context attached.</strong> Notify in Slack or Teams. Track resolution back to the dashboard. The dashboard becomes the workflow, not a report.</div>
+        </div>
+      </div>
+      <div class="need-personas">
+        <div class="need-persona ryan">
+          <div class="need-persona-avatar">R</div>
+          <div class="need-persona-text">Ryan forwards the action to his foreman. The system tracks whether it got done.</div>
+        </div>
+        <div class="need-persona carla">
+          <div class="need-persona-avatar">C</div>
+          <div class="need-persona-text">Carla assigns three exceptions to the project team and moves on. <em>No spreadsheet.</em></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 09 -->
+    <div class="need">
+      <div class="need-head">
+        <div class="need-num">09</div>
+        <div class="need-statement">"Explain it when I <em>don't know the rule.</em>"</div>
+        <div class="need-tag intelligence">Intelligence-led</div>
+      </div>
+      <div class="need-body">
+        <div class="need-cell foundation">
+          <div class="cell-label">Foundation</div>
+          <div class="cell-body"><strong>Generic tooltips.</strong> A definition pops up on hover. Useful once. Ignored after.</div>
+        </div>
+        <div class="need-cell edge">
+          <div class="cell-label">Our edge</div>
+          <div class="cell-body"><strong>Rule-specific guidance with the citation.</strong> "JtoA must average 15% across the project, not per week. IRA §45(b)(8)(B)." The compliance rulebook lives inside the dashboard.</div>
+        </div>
+      </div>
+      <div class="need-personas">
+        <div class="need-persona ryan">
+          <div class="need-persona-avatar">R</div>
+          <div class="need-persona-text">Ryan: "What does <em>JtoA</em> even mean? Tell me without making me feel stupid."</div>
+        </div>
+        <div class="need-persona carla">
+          <div class="need-persona-avatar">C</div>
+          <div class="need-persona-text">Carla rarely uses it. When she does, she wants the <em>citation</em>, not the definition.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="need">
+      <div class="need-head">
+        <div class="need-num">10</div>
+        <div class="need-statement">"Let me <em>trust</em> the numbers."</div>
+        <div class="need-tag both">Both layers</div>
+      </div>
+      <div class="need-body">
+        <div class="need-cell foundation">
+          <div class="cell-label">Foundation</div>
+          <div class="cell-body"><strong>Last-updated timestamp.</strong> "Data refreshed 11:42 EDT." Reassuring. Not provable.</div>
+        </div>
+        <div class="need-cell edge">
+          <div class="cell-label">Our edge</div>
+          <div class="cell-body"><strong>Per-data-point audit trail.</strong> Click any number and see the source submission, the approval chain, the validation that produced it. The dashboard is its own evidence.</div>
+        </div>
+      </div>
+      <div class="need-personas">
+        <div class="need-persona ryan">
+          <div class="need-persona-avatar">R</div>
+          <div class="need-persona-text">Ryan rarely checks. He needs to know the system <em>has his back.</em></div>
+        </div>
+        <div class="need-persona carla">
+          <div class="need-persona-avatar">C</div>
+          <div class="need-persona-text">Carla checks <em>constantly.</em> This is the feature that makes the C-suite believe the number.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing">
+    <div class="closing-label">The synthesis</div>
+    <p class="closing-headline">Ron is right. The structure should be <strong>familiar.</strong><br>Marty is right. The intelligence should be <strong>modern.</strong><br>The dashboard does both.</p>
+    <p class="closing-body">Of the ten needs, four are intelligence-led (where ProScore can be visibly better than Oracle or LCP Tracker) and six are both layers working together (where we match the convention and out-execute on the depth). There is no need on this list that calls for reinventing the visual pattern. There is also no need on this list that the incumbents have fully solved.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>
+      <div><strong>Discussion doc</strong></div>
+      <div>Internal use, May 2026</div>
+      <div>Personas: secondary research, to be validated</div>
+    </div>
+    <div class="footer-right">
+      <div><strong>Companion artifacts</strong></div>
+      <div>Dashboard wireframe v1</div>
+      <div>Direction reference, May 15</div>
+      <div>Mood board, HeavyJobs scan (in progress)</div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
